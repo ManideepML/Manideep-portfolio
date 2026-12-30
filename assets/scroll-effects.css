@@ -1,0 +1,188 @@
+/* Scroll effects. Pre-reveal states only apply to classes added by scroll-effects.js. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.fx-deco,.fx-converge,.fx-web,.fx-spine,.fx-progress,.fx-line{pointer-events:none}
+.fx-paused *,.fx-paused *::before,.fx-paused *::after{animation-play-state:paused!important}
+
+/* ===== progress bar ===== */
+.fx-progress{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.fx-progress .fx-fill{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:var(--accent)}
+.fx-progress .fx-head{position:absolute;left:0;top:0}
+.fx-progress .fx-head b{position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 3px color-mix(in srgb,var(--accent) 70%,transparent)}
+:root[data-palette="red"] .fx-progress{height:3px;bottom:-3px}
+:root[data-palette="red"] .fx-progress .fx-fill{background:repeating-linear-gradient(90deg,var(--accent) 0 22px,var(--gold2) 22px 26px)}
+:root[data-palette="red"] .fx-progress .fx-head b{border-radius:1px;box-shadow:0 0 8px 2px color-mix(in srgb,var(--accent) 60%,transparent)}
+:root[data-palette="mono"] .fx-progress{height:1px;bottom:-1px}
+:root[data-palette="mono"] .fx-progress .fx-head b{width:1px;height:14px;left:0;top:-6px;border-radius:0;background:#fff;box-shadow:0 0 8px 1px #fff}
+
+/* ===== signal spine in the left gutter (wide screens) ===== */
+.fx-spine{position:absolute;left:calc(50% - 540px);width:1px;z-index:0;background:color-mix(in srgb,var(--line) 60%,transparent);display:none}
+@media(min-width:1140px){.fx-spine{display:block}}
+.fx-spine .fx-fill{position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p,0));background:var(--accent);opacity:.7}
+.fx-spine .fx-head{position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 3px color-mix(in srgb,var(--accent) 60%,transparent)}
+.fx-spine b{position:absolute;left:-6px;width:13px;height:13px;border:1px solid var(--line);background:var(--bg);border-radius:50%;transition:border-color .5s,box-shadow .5s}
+.fx-spine b.on{border-color:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent)}
+:root[data-palette="red"] .fx-spine b,:root[data-palette="red"] .fx-spine .fx-head{border-radius:2px}
+:root[data-palette="red"] .fx-spine b::after{content:"";position:absolute;left:12px;top:5px;width:18px;height:1px;background:currentColor;color:var(--line)}
+:root[data-palette="red"] .fx-spine b.on::after{color:var(--accent)}
+:root[data-palette="mono"] .fx-spine b{border-radius:0;width:17px;height:1px;left:-8px;border-width:1px 0 0}
+:root[data-palette="mono"] .fx-spine .fx-head{width:21px;height:1px;left:-10px;top:0;border-radius:0;background:#fff}
+
+/* ===== section ambience and hero hand-off ===== */
+.fx-on body>section{position:relative;isolation:isolate}
+.fx-on body>section::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+.fx-on[data-palette="red"] body>section::before{background:radial-gradient(60% 55% at 15% 20%,rgba(168,24,48,.38),transparent)}
+.fx-on[data-palette="royal"] body>section::before{background:radial-gradient(55% 50% at 80% 15%,rgba(60,100,230,.18),transparent)}
+.fx-on body>section.fx-active::before{opacity:1}
+.fx-on[data-palette="mono"] body>section::after{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:-1;pointer-events:none;opacity:.3;
+  background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#9a9a9a 1px,transparent 1.4px);background-size:37px 29px,23px 41px;
+  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.fx-on #projects{border-top-color:transparent}
+
+/* ===== shared ===== */
+.fx-title{width:fit-content;max-width:100%;position:relative}
+.fx-card,.fx-cert,.fx-entry{position:relative}
+.fx-deco{position:absolute;inset:0;display:block;text-shadow:none}
+.fx-deco i{position:absolute;display:block;opacity:0;font-style:normal}
+
+/* ===== headings ===== */
+.fx-title.fx-wait{opacity:.14}
+.fx-lead{position:absolute;right:calc(100% + 6px);top:0;width:120px;height:100%;overflow:visible;fill:none;stroke:var(--accent)}
+.fx-lead path{stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:fx-draw .7s var(--ease) forwards,fx-out .3s .9s forwards}
+.fx-lead circle{fill:var(--accent);opacity:0;animation:fx-node .5s calc(var(--n)*70ms) forwards,fx-out .3s .9s forwards}
+[data-palette="royal"] .fx-run.fx-title{animation:fx-activate 1s .25s var(--ease) both}
+[data-palette="royal"] .fx-title .fx-sweep{left:0;right:0;bottom:-8px;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:fx-sweep 1s .2s var(--ease) both}
+[data-palette="red"] .fx-run.fx-title{animation:fx-power .8s .45s steps(5,end) both}
+[data-palette="red"] .fx-title .fx-sweep{left:0;right:0;bottom:-8px;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform-origin:left;animation:fx-underline .7s .45s var(--ease) both}
+[data-palette="mono"] .fx-run.fx-title{animation:fx-scan-x .9s var(--ease) both}
+[data-palette="mono"] .fx-title .fx-beam{top:-8px;bottom:-8px;left:0;width:100%;border-right:2px solid #fff;background:linear-gradient(90deg,transparent 80%,rgba(255,255,255,.18));animation:fx-beam-x .9s var(--ease) both}
+[data-palette="mono"] .fx-title .fx-lock{inset:-10px -14px;animation:fx-lock 1.1s var(--ease) both}
+
+/* ===== brackets used for locking on ===== */
+[data-palette="mono"] .fx-deco .fx-lock{border:0;background:
+  linear-gradient(#fff,#fff) 0 0/18px 1px,linear-gradient(#fff,#fff) 0 0/1px 18px,
+  linear-gradient(#fff,#fff) 100% 0/18px 1px,linear-gradient(#fff,#fff) 100% 0/1px 18px,
+  linear-gradient(#fff,#fff) 0 100%/18px 1px,linear-gradient(#fff,#fff) 0 100%/1px 18px,
+  linear-gradient(#fff,#fff) 100% 100%/18px 1px,linear-gradient(#fff,#fff) 100% 100%/1px 18px;background-repeat:no-repeat}
+
+/* ===== project cards ===== */
+.fx-card.fx-wait{background:transparent}
+.fx-card.fx-wait>*{opacity:.07}
+[data-palette="royal"] .fx-card.fx-wait{border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-palette="red"] .fx-card.fx-wait{border-style:dashed}
+[data-palette="mono"] .fx-card.fx-wait{border-color:#333;background-image:linear-gradient(#1d1d1d 1px,transparent 1px),linear-gradient(90deg,#1d1d1d 1px,transparent 1px);background-size:40px 40px}
+.fx-card.fx-wait .media,.fx-card.fx-run .media{filter:grayscale(1)}
+.fx-card .media{transition:filter .8s var(--ease)}
+.fx-border{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.fx-border rect{stroke:var(--accent);stroke-width:1.5}
+.fx-trace{stroke-dasharray:100;stroke-dashoffset:100}
+.fx-pulse{stroke-dasharray:6 94;stroke-dashoffset:100;opacity:0;stroke:var(--gold2)!important;stroke-width:3!important}
+.fx-node{width:9px;height:9px;margin:-4px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+.n0{left:0;top:0}.n1{left:100%;top:0}.n2{left:100%;top:100%}.n3{left:0;top:100%}
+.fx-status{position:absolute;right:14px;top:12px;font:11px 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.08em}
+.fx-status em{position:absolute;right:0;top:0;white-space:nowrap;font-style:normal;opacity:0}
+
+/* neural: nodes, links, staggered content, a signal round the border */
+[data-palette="royal"] .fx-card .fx-node{animation:fx-node .4s forwards,fx-out .4s 1.4s forwards}
+[data-palette="royal"] .fx-card .fx-trace{animation:fx-draw .7s .15s var(--ease) forwards,fx-out .5s 1.3s forwards}
+[data-palette="royal"] .fx-card .fx-pulse{animation:fx-travel .8s .9s var(--ease) forwards}
+[data-palette="royal"] .fx-card.fx-run>:not(.fx-deco){animation:fx-retrieve .6s calc(.3s + var(--i)*80ms) var(--ease) both}
+/* circuit: two-stage border trace, corner lamps, stepped power-up */
+[data-palette="red"] .fx-card .fx-trace{animation:fx-draw .8s linear forwards,fx-out .4s 1.4s forwards}
+[data-palette="red"] .fx-card .fx-pulse{stroke-dasharray:3 47;animation:fx-travel .8s linear forwards}
+[data-palette="red"] .fx-card .fx-node{border-radius:1px;animation:fx-lamp .6s .7s steps(3,end) forwards,fx-out .4s 1.4s forwards}
+[data-palette="red"] .fx-card.fx-run>:not(.fx-deco){animation:fx-power .5s calc(.6s + var(--i)*70ms) steps(4,end) both}
+[data-palette="red"] .fx-status .w0{animation:fx-word .65s forwards}[data-palette="red"] .fx-status .w1{animation:fx-word .8s .7s forwards}
+/* machine vision: brackets lock, beam passes, content appears behind it */
+[data-palette="mono"] .fx-card .fx-lock{inset:-8px;animation:fx-lock 1.6s var(--ease) both}
+[data-palette="mono"] .fx-card .fx-beam{left:0;right:0;top:0;height:100%;border-bottom:2px solid #fff;background:linear-gradient(transparent 82%,rgba(255,255,255,.12));animation:fx-beam-y 1.1s .25s var(--ease) both}
+[data-palette="mono"] .fx-card.fx-run>:not(.fx-deco){animation:fx-scan-y .5s calc(.35s + var(--i)*100ms) var(--ease) both}
+[data-palette="mono"] .fx-status .w0{animation:fx-word .55s forwards}[data-palette="mono"] .fx-status .w1{animation:fx-word .6s .55s forwards}[data-palette="mono"] .fx-status .w2{animation:fx-word .6s 1.15s forwards}
+
+/* ===== skills ===== */
+#about .two>div:last-child{position:relative}
+.fx-skill{outline:1px solid transparent;outline-offset:2px;border-radius:3px;transition:outline-color .25s,text-shadow .25s,background-color .25s}
+.fx-chip.fx-wait{opacity:.2}
+.fx-chip.fx-run{animation:fx-activate .7s var(--d) var(--ease) both}
+[data-palette="red"] .fx-chip.fx-run{animation:fx-chip-power .7s var(--d) steps(5,end) both}
+[data-palette="mono"] .fx-chip.fx-run{animation:fx-chip-lock .8s var(--d) var(--ease) both}
+[data-palette="royal"] .fx-skill:hover{text-shadow:0 0 10px var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+[data-palette="red"] .fx-skill:hover{outline-color:var(--accent);animation:fx-signal 1s linear infinite}
+[data-palette="mono"] .fx-skill:hover{outline:1px dashed #fff;outline-offset:4px}
+.fx-web{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--accent);z-index:-1}
+.fx-web path{fill:none;stroke:var(--accent);stroke-width:1;opacity:.45;stroke-dasharray:1;stroke-dashoffset:1;animation:fx-draw .6s var(--ease) forwards}
+.fx-web:not(.hover){animation:fx-out .5s 1.1s forwards}
+[data-palette="mono"] .fx-web path{stroke-dasharray:.04 .03;stroke-dashoffset:0;animation:none}
+
+/* ===== timelines ===== */
+#experience .two>div{position:relative}
+.fx-on .item{border-left-color:color-mix(in srgb,var(--line) 80%,transparent)}
+.fx-line{position:absolute;width:2px}
+.fx-line i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .3s var(--ease)}
+.fx-entry::before{content:"";position:absolute;left:-7px;top:6px;width:8px;height:8px;border:2px solid var(--accent);border-radius:50%;background:var(--bg);z-index:1}
+.fx-entry.fx-wait::before{border-color:var(--line)}
+.fx-entry.fx-done::before{background:var(--accent)}
+[data-palette="red"] .fx-entry::before{border-radius:1px}
+[data-palette="mono"] .fx-entry::before{border-radius:0;transform:rotate(45deg)}
+.fx-entry.fx-wait>*{opacity:.1}
+.fx-entry.fx-run>*{animation:fx-retrieve .65s var(--d) var(--ease) both}
+[data-palette="red"] .fx-entry.fx-run>*{animation:fx-power .65s var(--d) steps(5,end) both}
+[data-palette="mono"] .fx-entry.fx-run>*{animation:fx-scan-x .65s var(--d) var(--ease) both}
+.fx-entry.fx-run>p{animation-delay:calc(var(--d) + 100ms)}
+
+/* ===== certificates ===== */
+.fx-cert{width:fit-content;max-width:100%}
+.fx-cert.fx-wait{opacity:.1}
+[data-palette="royal"] .fx-cert.fx-run{animation:fx-retrieve .6s var(--d) var(--ease) both}
+[data-palette="royal"] .fx-cert .fx-sweep{inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,231,163,.35),transparent 65%);animation:fx-glide .8s var(--d) var(--ease) both}
+[data-palette="red"] .fx-cert.fx-run{animation:fx-verify .8s var(--d) var(--ease) both}
+[data-palette="red"] .fx-cert .fx-lock{inset:-2px -8px;border:1px solid var(--accent);animation:fx-trace-box .8s var(--d) var(--ease) both}
+[data-palette="mono"] .fx-cert.fx-run{animation:fx-scan-x .7s var(--d) var(--ease) both}
+[data-palette="mono"] .fx-cert .fx-lock{inset:-3px -10px;animation:fx-lock .9s var(--d) both}
+
+/* ===== contact ===== */
+.fx-contact.fx-wait{opacity:.12}
+.fx-contact.fx-run{animation:fx-retrieve .7s calc(.3s + var(--d)) var(--ease) both}
+[data-palette="red"] .fx-contact.fx-run{animation:fx-power .7s calc(.4s + var(--d)) steps(5,end) both}
+[data-palette="mono"] .fx-contact.fx-run{animation:fx-scan-y .7s calc(.5s + var(--d)) var(--ease) both}
+.fx-converge{position:absolute;inset:0;z-index:-1;overflow:hidden;animation:fx-out .6s 2s forwards}
+.fx-converge svg{width:100%;height:100%;fill:var(--accent)}
+.fx-converge path{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4;stroke-dasharray:1;stroke-dashoffset:1;animation:fx-draw 1.1s calc(var(--n)*60ms) var(--ease) forwards}
+.fx-target{position:absolute;width:34px;height:34px;border:2px solid #fff;display:none}
+[data-palette="mono"] .fx-converge path,[data-palette="mono"] .fx-converge circle{display:none}
+[data-palette="mono"] .fx-target{display:block;animation:fx-target .9s var(--ease) both}
+.t0{left:6px;top:6px;border-width:2px 0 0 2px;--x:-40px;--y:-40px}.t1{right:6px;top:6px;border-width:2px 2px 0 0;--x:40px;--y:-40px}
+.t2{right:6px;bottom:6px;border-width:0 2px 2px 0;--x:40px;--y:40px}.t3{left:6px;bottom:6px;border-width:0 0 2px 2px;--x:-40px;--y:40px}
+.fx-acquired .row>*{animation:fx-ready 1s 1.1s var(--ease) 1}
+
+/* ===== keyframes ===== */
+@keyframes fx-draw{to{stroke-dashoffset:0}}
+@keyframes fx-out{to{opacity:0}}
+@keyframes fx-node{0%{opacity:0}60%,100%{opacity:1}}
+@keyframes fx-travel{0%{opacity:1;stroke-dashoffset:100}90%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes fx-activate{0%{opacity:.14;filter:brightness(1)}55%{opacity:1;filter:brightness(1.5)}100%{opacity:1;filter:brightness(1)}}
+@keyframes fx-retrieve{0%{opacity:.07;transform:translateZ(0) scale(.975);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes fx-power{0%{opacity:.07}40%{opacity:.6}60%{opacity:.3}100%{opacity:1}}
+@keyframes fx-chip-power{0%{opacity:.2}50%{opacity:1;outline-color:var(--accent)}100%{opacity:1;outline-color:transparent}}
+@keyframes fx-chip-lock{0%{opacity:.2;outline-color:transparent;outline-offset:8px}50%{opacity:1;outline-color:#fff;outline-offset:2px}100%{opacity:1;outline-color:transparent}}
+@keyframes fx-signal{0%,100%{box-shadow:-6px 0 8px -5px var(--accent)}50%{box-shadow:6px 0 8px -5px var(--accent)}}
+@keyframes fx-sweep{0%{opacity:0;transform:translateX(-60%)}50%{opacity:1}100%{opacity:0;transform:translateX(60%)}}
+@keyframes fx-glide{0%{opacity:0;transform:translateX(-70%)}50%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
+@keyframes fx-underline{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes fx-scan-x{0%{clip-path:inset(-20% 100% -20% 0)}100%{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes fx-scan-y{0%{opacity:.07;clip-path:inset(0 0 100% 0)}20%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes fx-beam-x{0%{opacity:1;transform:translateX(-100%)}90%{opacity:1}100%{opacity:0;transform:translateX(0)}}
+@keyframes fx-beam-y{0%{opacity:1;transform:translateY(-100%)}90%{opacity:1}100%{opacity:0;transform:translateY(0)}}
+@keyframes fx-lock{0%{opacity:0;transform:scale(1.08)}30%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@keyframes fx-lamp{0%{opacity:0}40%{opacity:1}60%{opacity:.3}100%{opacity:1}}
+@keyframes fx-word{0%,100%{opacity:0}15%,80%{opacity:1}}
+@keyframes fx-verify{0%{opacity:.1}55%{opacity:.5}75%{opacity:1;filter:brightness(1.5)}100%{opacity:1;filter:none}}
+@keyframes fx-trace-box{0%{opacity:1;clip-path:inset(0 100% 0 0)}55%{clip-path:inset(0)}80%{opacity:1}100%{opacity:0;clip-path:inset(0)}}
+@keyframes fx-target{0%{opacity:0;transform:translate(var(--x),var(--y))}100%{opacity:1;transform:none}}
+@keyframes fx-ready{40%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent)}}
+
+/* ===== phones and reduced motion ===== */
+@media(max-width:760px){.fx-lead{display:none}.fx-on body>section::after{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.fx-deco,.fx-converge,.fx-web{display:none}}
+/* sweeps and beams must never widen the page */
+.fx-on header,.fx-on body>section{overflow-x:clip}
+.fx-progress{overflow-x:clip}

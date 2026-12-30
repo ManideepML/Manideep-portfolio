@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p;try{p=localStorage.getItem('palette')}catch(e){}p={crimson:'red',monochrome:'mono'}[p]||p;var d=document.documentElement,m;try{m=localStorage.getItem('sysmode')}catch(e){}d.dataset.palette=['system','royal','red','mono'].indexOf(p)>-1?p:'system';d.dataset.mode=m==='dark'?'dark':'light'})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manideep Aedulapuram portfolio</title>
+<meta name="claude:search" content="A personal portfolio site for Manideep Aedulapuram, a B.Tech AI and ML student. Visitors can read project case studies, watch a prototype demo, filter projects by skill, and get in touch. It has a System theme with a light and dark switch, plus royal blue and gold, red and gold, and black and white themes and a computer-vision style with corner brackets.">
+<meta name="description" content="Manideep Aedulapuram, B.Tech CSE (AI & ML) student. Computer vision, IoT and data analysis projects.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: hero, then projects first; bracketed "detections" are the signature */
+:root,:root[data-palette="system"]{--bg:#F8FAFC;--bg2:#F1F5F9;--surface:#FFFFFF;--ink:#0F172A;--muted:#475569;--accent:#334155;--gold2:#334155;--teal:#475569;--line:#E2E8F0;--on:#FFFFFF;--link:#2563EB;color-scheme:light}
+:root[data-palette="system"][data-mode="dark"]{--bg:#0D1117;--bg2:#161B22;--surface:#1C2128;--ink:#F0F6FC;--muted:#A1AAB7;--accent:#8B949E;--gold2:#8B949E;--teal:#A1AAB7;--line:#30363D;--on:#0D1117;--link:#79C0FF;color-scheme:dark}
+:root[data-palette="royal"]{--bg:#0A1A4F;--bg2:#132C7C;--surface:#10236A;--ink:#F7F4EA;--muted:#C3CBE8;--accent:#F2C14E;--gold2:#FFE7A3;--teal:#FFD879;--line:#3550A8;--on:#0A1A4F;color-scheme:dark}
+:root[data-palette="red"]{--bg:#4A0711;--bg2:#7E0F20;--surface:#610B19;--ink:#FFF6EA;--muted:#F0CBC5;--accent:#F5C451;--gold2:#FFE9AE;--teal:#FFDA80;--line:#A63644;--on:#4A0711;color-scheme:dark}
+:root[data-palette="mono"]{--bg:#000000;--bg2:#1C1C1C;--surface:#101010;--ink:#FFFFFF;--muted:#BDBDBD;--accent:#FFFFFF;--gold2:#9A9A9A;--teal:#E0E0E0;--line:#444444;--on:#000000;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--link,var(--accent))}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}.mono{font:13px 'JetBrains Mono',monospace}.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="assets/scroll-effects.css">
+<link rel="stylesheet" href="assets/system-theme.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<style>
+.swatches{display:flex;gap:8px}.swatches button{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--line);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}.swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-height:56px}
+nav a{text-decoration:none;color:var(--ink);font-size:14px}nav .brand{font:700 18px 'Space Grotesk',sans-serif;margin-right:auto}
+button,.btn{font:600 14px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:6px;text-decoration:none;display:inline-block}
+.btn.primary,button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+</style>
+<nav aria-label="Main"><div class="wrap">
+<a class="brand" href="#top">MA</a>
+<a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+<div class="swatches" role="group" aria-label="Colour theme">
+<button type="button" class="sys" data-set="system" aria-pressed="true" title="System theme" aria-label="System theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" data-set="royal" aria-pressed="false" title="Royal blue and gold" aria-label="Royal blue and gold" style="--a:#132C7C;--b:#F2C14E"></button>
+<button type="button" data-set="red" aria-pressed="false" title="Red and gold" aria-label="Red and gold" style="--a:#8E1023;--b:#F5C451"></button>
+<button type="button" data-set="mono" aria-pressed="false" title="Black and white" aria-label="Black and white" style="--a:#000000;--b:#FFFFFF"></button>
+</div>
+</div></nav>
+
+<style>
+header{padding:64px 0}header .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(36px,7vw,64px)}.role{color:var(--teal);min-height:22px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+header{position:relative}
+header .wrap{position:relative}
+h1,h2{background:linear-gradient(100deg,var(--accent),var(--gold2) 50%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{background-size:200% 100%;animation:shine 6s linear infinite}@keyframes shine{to{background-position:-200% 0}}
+.how{position:relative;padding:24px 26px;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid var(--line)}
+.how .how-title{margin:0 0 18px;font:700 20px 'Space Grotesk',system-ui,sans-serif;color:var(--accent)}
+.how ol{list-style:none;margin:0;padding:0}
+.how li{position:relative;display:flex;gap:16px;align-items:flex-start;padding-bottom:20px}.how li:last-child{padding-bottom:0}
+.how li:not(:last-child)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:linear-gradient(var(--accent),transparent)}
+.how .node{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;animation:pulse 4s var(--d) infinite}
+.how svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.how b{display:block}.how li div span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
+@keyframes pulse{0%,25%,100%{box-shadow:0 0 0 0 transparent}8%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent) 65%,transparent)}}
+.br::before,.br::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--accent);pointer-events:none;transition:all .2s}
+.br::before{top:0;left:0;border-right:0;border-bottom:0}.br::after{bottom:0;right:0;border-left:0;border-top:0}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}}
+</style>
+<header id="top"><div class="wrap">
+<div>
+<p class="mono muted">B.Tech CSE (AI &amp; ML), class of 2028</p>
+<h1>Manideep Aedulapuram</h1>
+<p class="mono role">class: <span id="role">AI/ML Engineer</span></p>
+<p>I build machine learning projects that run on real hardware, and I analyse data with Python. I'm looking for AI/ML and data analyst roles.</p>
+<div class="row"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="resume.pdf" data-resume aria-haspopup="dialog">Open resume</a><a class="btn" href="https://github.com/ManideepML" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/manideep-aedulapuram-18364b341" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="how br">
+<p class="how-title">How CyRoSolaris works</p>
+<ol><li style="--d:0s"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>See</b><span>Pi Camera looks at the produce</span></div></li><li style="--d:1s"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/></svg></span><div><b>Identify</b><span>TensorFlow Lite model runs on a Raspberry Pi</span></div></li><li style="--d:2s"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 10v7"/></svg></span><div><b>Monitor</b><span>DHT22 sensor reads temperature and humidity</span></div></li><li style="--d:3s"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M7 10h10M7 13h6M9 21h6"/></svg></span><div><b>Show</b><span>LCD displays storage needs; cooling is simulated for now</span></div></li></ol>
+</div>
+</div></header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.filters button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.project{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+.project:hover::before,.project:focus-within::before{width:56px;height:56px}.project:hover::after,.project:focus-within::after{width:56px;height:56px}
+.project h3{font-size:24px;margin:6px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tags li{font:12px 'JetBrains Mono',monospace;color:var(--teal);border:1px solid var(--line);padding:3px 8px;border-radius:4px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;list-style:none}.flow li{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px}.flow li:not(:last-child)::after{content:" →";color:var(--accent)}
+.media{max-width:760px;margin-top:16px}.media video,.media img{width:100%;border-radius:6px;display:block}
+</style>
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="filters" role="group" aria-label="Filter projects by skill">
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="cv" aria-pressed="false">Computer vision</button><button type="button" data-f="iot" aria-pressed="false">IoT</button><button type="button" data-f="data" aria-pressed="false">Data analysis</button><button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+</div>
+
+<article class="project br" data-t="cv iot ml">
+<span class="mono muted">Prototype, exhibited at SRU Expo 2026</span>
+<h3>CyRoSolaris: portable smart cold storage</h3>
+<p>Villagers who can't reach a warehouse have few ways to keep vegetables fresh. This portable prototype identifies the vegetable, reads the conditions in the box and shows the temperature it needs.</p>
+<ul class="tags"><li>Raspberry Pi</li><li>TensorFlow Lite</li><li>OpenCV</li><li>Pi Camera</li><li>DHT22</li><li>Python</li></ul>
+<div class="media"><video controls muted playsinline preload="metadata" poster="assets/demo-poster.jpg" src="assets/demo.mp4" aria-label="Silent screen recording of CyRoSolaris identifying a potato"></video></div>
+<details><summary>Read the case study</summary>
+<p><strong>How it works</strong></p>
+<ol class="flow"><li>Camera frame</li><li>TensorFlow Lite model</li><li>Confidence check</li><li>Temperature and humidity</li><li>Storage guidance</li></ol>
+<p><strong>Key features</strong></p>
+<ul><li>Identifies vegetables and rejects low-confidence results</li><li>Shows required temperature and estimated storage life</li><li>Cooling and high-temperature alert logic (currently simulated)</li></ul>
+<p><strong>My role:</strong> this was a team project, and I did the project work.</p>
+<p><strong>What I learned:</strong> tomatoes were recognised at up to about 92% confidence, but one reading fell to 64.3% and was rejected. More training images taken inside the box should make it steadier.</p>
+<p><strong>Next:</strong> connect real cooling, improve the dataset and test in the field.</p>
+</details>
+</article>
+
+<article class="project br" data-t="data ml">
+<span class="mono muted">Internship project, 2026</span>
+<h3>Supermarket sales analysis</h3>
+<p>Explores how sales differ by city, product line, payment method and month.</p>
+<ul class="tags"><li>Python</li><li>Pandas</li><li>Seaborn</li><li>scikit-learn</li><li>Jupyter</li></ul>
+<details><summary>Read the case study</summary>
+<ul><li>Cleaned transaction records and removed duplicates</li><li>Built charts and a correlation heatmap</li><li>Prototyped a Random Forest regression model</li></ul>
+<p><strong>What I learned:</strong> a near-perfect model score is a warning sign. Here the cost column determines the sales value, which is target leakage.</p>
+</details>
+<p><a href="https://github.com/ManideepML/supermarket-sales-analysis" target="_blank" rel="noopener">View code on GitHub</a></p>
+</article>
+
+<article class="project br" data-t="ml">
+<span class="mono muted">Completed about two years ago</span>
+<h3>Scam comment detection</h3>
+<p>Detects scam comments on social media platforms. Code and details will be added.</p>
+</article>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.two>*{min-width:0}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.item{border-left:2px solid var(--accent);padding-left:16px;margin-bottom:22px}.item h3{font-size:18px}.item p{margin:4px 0}
+</style>
+<section id="about"><div class="wrap two">
+<div><h2>About me</h2>
+<p>I'm a B.Tech CSE (AI &amp; ML) student at CMR College of Engineering and Technology, after a diploma in AI &amp; ML.</p>
+<p>I like taking a model off the laptop and putting it where it can help someone. CyRoSolaris is my attempt at that for village produce.</p></div>
+<div><h2>Skills</h2>
+<p><strong>Languages:</strong> Python, SQL (basics), Java (basics)</p>
+<p><strong>AI and data:</strong> TensorFlow Lite, OpenCV, scikit-learn, Pandas, NumPy, Matplotlib, Seaborn; familiar with TensorFlow/Keras</p>
+<p><strong>Tools and hardware:</strong> Jupyter, GitHub, Raspberry Pi, Pi Camera, DHT22</p></div>
+</div></section>
+
+<section id="experience"><div class="wrap two">
+<div><h2>Experience</h2>
+<div class="item"><h3>Data Analytics with AI Intern</h3><p class="mono muted">Aug to Sep 2026, virtual</p><p>AICTE, IBM SkillsBuild and BharatCares. Built the supermarket sales analysis project.</p></div>
+<div class="item"><h3>Job simulations on Forage</h3><p class="mono muted">June 2026</p><p>Tata: GenAI powered data analytics<br>JPMorgan Chase &amp; Co.: quantitative research<br>Deloitte: data analytics</p></div>
+</div>
+<div><h2>Education</h2>
+<div class="item"><h3>B.Tech, CSE (AI &amp; ML)</h3><p class="mono muted">Expected 2028, CGPA 7.48</p><p>CMR College of Engineering and Technology</p></div>
+<div class="item"><h3>Diploma, AI &amp; ML</h3><p class="mono muted">CGPA 8.81/10</p><p>VMR Pradeep Kumar Institute of Engineering and Technology</p></div>
+<div class="item"><h3>SSC</h3><p class="mono muted">GPA 9.2/10</p><p>St. Gabriel's High School</p></div>
+</div>
+</div></section>
+
+<section id="certificates"><div class="wrap">
+<h2>Certifications and achievements</h2>
+<ul>
+<li>SRU Expo 2026: participation certificate for CyRoSolaris</li>
+<li>NVIDIA: Getting Started with AI on Jetson Nano (June 2026)</li>
+<li>Cisco Networking Academy: Introduction to Modern AI (July 2026)</li>
+<li>Cisco Networking Academy: Introduction to IoT and Digital Transformation (January 2026)</li>
+<li>Anthropic: Claude 101</li>
+<li>Python Programming Certification</li>
+</ul>
+</div></section>
+
+<style>
+form{display:grid;gap:12px}label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input,textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0}
+</style>
+<section id="contact"><div class="wrap two">
+<div><h2>Contact</h2>
+<p>I'm looking for internships and entry-level roles.</p>
+<p><a href="mailto:manideepaedulapuram@gmail.com">manideepaedulapuram@gmail.com</a></p>
+<div class="row"><button type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/manideep-aedulapuram-18364b341" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ManideepML" target="_blank" rel="noopener">GitHub</a></div>
+<p id="status" class="muted" role="status"></p></div>
+<form id="form">
+<label>Your name<input id="name" required autocomplete="name"></label>
+<label>Message<textarea id="msg" rows="5" required></textarea></label>
+<button class="primary" type="submit">Open in my email app</button>
+</form>
+</div></section>
+<footer><div class="wrap mono muted">Manideep Aedulapuram, 2026</div></footer>
+
+<style>
+#bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}
+body{transition:background-color .3s}
+header .wrap>div:first-child{text-shadow:0 1px 10px var(--bg),0 0 3px var(--bg)}header h1,header .btn{text-shadow:none}
+section,footer{border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.project{background:color-mix(in srgb,var(--surface) 84%,transparent)}
+.how{background:color-mix(in srgb,var(--surface) 76%,transparent)}
+#about .wrap>div,#experience .wrap>div,#certificates .wrap,#contact .wrap>div{text-shadow:0 1px 8px var(--bg),0 0 3px var(--bg)}
+#contact button,#contact .btn,#contact input,#contact textarea,h2{text-shadow:none}
+dialog{width:min(880px,calc(100% - 24px));max-height:92vh;max-height:92dvh;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.75)}
+.r-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.r-bar h2{margin:0;font-size:20px;margin-right:auto}
+.r-bar button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.r-bar [hidden]{display:none}
+#r-status{margin:0;padding:0 12px;font-size:14px;color:var(--muted)}
+.r-body{overflow:auto;padding:12px;min-height:200px;overscroll-behavior:contain}
+#r-pdf canvas{display:block;width:100%;height:auto;background:#fff;margin-bottom:12px}
+#r-text{background:#fff;color:#151A21;padding:clamp(16px,4vw,40px);font-size:15px;overflow-wrap:anywhere}
+#r-text h2{background:none;color:#151A21;font-size:24px;margin:0}
+#r-text h3{font-size:14px;color:#1F4E79;border-bottom:1px solid #1F4E79;margin:18px 0 8px}
+#r-text p{margin:4px 0}#r-text ul{margin:4px 0;padding-left:20px}#r-text a{color:#1F4E79}
+:root[data-palette="mono"] #r-text h3,:root[data-palette="mono"] #r-text a{color:#000;border-color:#000}
+</style>
+<script>
+const $=id=>document.getElementById(id), root=document.documentElement, EMAIL='manideepaedulapuram@gmail.com';
+const swatches=document.querySelectorAll('[data-set]');
+const press=p=>swatches.forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===p));
+let themeTimer;
+const animateTheme=()=>{root.classList.add('theme-anim');clearTimeout(themeTimer);themeTimer=setTimeout(()=>root.classList.remove('theme-anim'),350)};
+press(root.dataset.palette);
+const sysButton=document.querySelector('.swatches .sys');
+const labelSystem=()=>{
+  const m=root.dataset.mode, next=m==='light'?'dark':'light';
+  const text=root.dataset.palette==='system'?`System ${m} mode. Switch to ${next} mode`:'System theme (light mode)';
+  sysButton.title=text; sysButton.setAttribute('aria-label',text);
+};
+labelSystem();
+swatches.forEach(b=>b.onclick=()=>{
+  animateTheme();
+  if(b===sysButton){   // from another theme: light first; already in System: flip
+    root.dataset.mode=root.dataset.palette==='system'&&root.dataset.mode==='light'?'dark':'light';
+    try{localStorage.setItem('sysmode',root.dataset.mode)}catch(e){}
+  }
+  root.dataset.palette=b.dataset.set; press(b.dataset.set); labelSystem();
+  try{localStorage.setItem('palette',b.dataset.set)}catch(e){}
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const roles=['AI/ML Engineer','AI Engineer','Data Analyst']; let i=0;
+  setInterval(()=>{$('role').textContent=roles[++i%roles.length]},2500);
+}
+const buttons=document.querySelectorAll('[data-f]');
+buttons.forEach(b=>b.onclick=()=>{
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.project').forEach(p=>p.hidden=b.dataset.f!=='all'&&!p.dataset.t.split(' ').includes(b.dataset.f));
+});
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(EMAIL);$('status').textContent='Email address copied.'}
+  catch(e){$('status').textContent='Copy failed. Select the address above and copy it.'}
+};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio message from '+$('name').value)}&body=${encodeURIComponent($('msg').value)}`;
+  $('status').textContent='If your email app did not open, copy the address and write to me directly.';
+};
+</script>
+<dialog id="resume-dialog" aria-labelledby="r-title">
+<div class="r-bar br-none">
+<h2 id="r-title">Resume</h2>
+<button type="button" data-view="pdf" aria-pressed="true">PDF view</button>
+<button type="button" data-view="text" aria-pressed="false">Text version</button>
+<button type="button" id="r-download" class="primary">Download PDF</button>
+<button type="button" id="r-newtab" hidden>Open in new tab</button>
+<button type="button" id="r-close" aria-label="Close resume">Close</button>
+</div>
+<p id="r-status" role="status"></p>
+<div class="r-body" tabindex="0">
+<div id="r-pdf"></div>
+<div id="r-text" hidden>
+<h2>AEDULAPURAM MANIDEEP</h2>
+<p>AI/ML Engineer | Data Analyst (Fresher)</p>
+<p><a href="mailto:manideepaedulapuram@gmail.com" target="_blank" rel="noopener">manideepaedulapuram@gmail.com</a> | <a href="https://github.com/ManideepML" target="_blank" rel="noopener">github.com/ManideepML</a> | <a href="https://www.linkedin.com/in/manideep-aedulapuram-18364b341" target="_blank" rel="noopener">linkedin.com/in/manideep-aedulapuram-18364b341</a></p>
+<h3>SUMMARY</h3>
+<p>B.Tech CSE (AI &amp; ML) student at CMR College of Engineering and Technology, graduating 2028, with a Diploma in AI &amp; ML. Hands-on work in data analysis with Python and in IoT with Raspberry Pi. Seeking AI/ML engineering or data analyst internships and entry-level roles.</p>
+<h3>EDUCATION</h3>
+<p><b>B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</b>, expected 2028<br/>CMR College of Engineering and Technology | CGPA 7.48</p>
+<p><b>Diploma, Artificial Intelligence &amp; Machine Learning</b><br/>VMR Pradeep Kumar Institute of Engineering and Technology | CGPA 8.81/10</p>
+<p><b>SSC</b>, St. Gabriel's High School | GPA 9.2/10</p>
+<h3>TECHNICAL SKILLS</h3>
+<p><b>Languages:</b> Python, SQL (basics), Java (basics)</p>
+<p><b>Data and ML:</b> Pandas, NumPy, Matplotlib, Seaborn, scikit-learn; TensorFlow Lite, OpenCV; familiar with TensorFlow/Keras</p>
+<p><b>Tools and hardware:</b> Jupyter Notebook, GitHub, Raspberry Pi, Pi Camera, DHT22 sensor</p>
+<h3>INTERNSHIP</h3>
+<p><b>Data Analytics with AI Intern (virtual, 6 weeks)</b>, Aug - Sep 2026<br/>AICTE | IBM SkillsBuild | BharatCares</p>
+<ul><li>Built a supermarket sales analysis project in Python as part of the internship.</li></ul>
+<h3>PROJECTS</h3>
+<p><b>CyRoSolaris: Portable Smart Cold Storage</b> (prototype) | Raspberry Pi, TensorFlow Lite, OpenCV, DHT22</p>
+<ul><li>For villagers without warehouse cold storage; team project in which I did the project work.</li><li>Identifies vegetables from a camera feed with a TensorFlow Lite model and rejects low-confidence results.</li><li>Reads temperature and humidity, then shows the required temperature range and estimated storage life.</li><li>Implemented cooling and high-temperature alert logic, currently running in simulation mode.</li></ul>
+<p><b>Supermarket Sales Analysis</b> | <a href="https://github.com/ManideepML/supermarket-sales-analysis" target="_blank" rel="noopener">GitHub</a> | Pandas, Seaborn, scikit-learn</p>
+<ul><li>Cleaned and explored transaction data: sales by city, product line, payment method and month.</li><li>Visualised patterns and correlations, and prototyped a Random Forest regression model.</li></ul>
+<p><b>Scam Comment Detection on Social Media</b></p>
+<ul><li>Project to identify scam comments posted on social media platforms.</li></ul>
+<h3>JOB SIMULATIONS (Forage, virtual, June 2026)</h3>
+<ul><li><b>Tata, GenAI Powered Data Analytics:</b> exploratory analysis, delinquency prediction with AI, business report.</li><li><b>JPMorgan Chase &amp; Co., Quantitative Research:</b> price data analysis, credit risk, FICO score bucketing.</li><li><b>Deloitte, Data Analytics:</b> data analysis and forensic technology tasks.</li></ul>
+<h3>CERTIFICATIONS AND ACHIEVEMENTS</h3>
+<ul><li>NVIDIA: Getting Started with AI on Jetson Nano (Jun 2026)</li><li>Cisco Networking Academy: Introduction to Modern AI (Jul 2026); Introduction to IoT and Digital Transformation (Jan 2026)</li><li>Anthropic: Claude 101 | Python Programming Certification</li><li>SRU Expo 2026: exhibited CyRoSolaris (participation certificate)</li></ul>
+</div>
+</div>
+</dialog>
+<script src="assets/resume-data.js"></script>
+<script src="assets/resume.js"></script>
+<script src="assets/backgrounds.js"></script>
+<script src="assets/scroll-effects.js"></script>
+</body>
+</html>

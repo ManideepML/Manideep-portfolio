@@ -1,0 +1,69 @@
+/* Theme selector, shared theme behaviour, and the System light/dark look. */
+.swatches button.sys{display:grid;place-items:center;background:var(--surface);color:var(--ink)}
+.swatches .sys svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+:root{scrollbar-color:color-mix(in srgb,var(--accent) 60%,var(--bg)) var(--bg)}
+button:hover,.btn:hover{border-color:var(--accent)}
+.theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease!important}
+
+/* ===== System (light and dark) ===== */
+:root[data-palette="system"] h1,:root[data-palette="system"] h2{background:none;color:var(--ink);animation:none}
+:root[data-palette="system"] :is(header,section) *{text-shadow:none}
+:root[data-palette="system"] h1{letter-spacing:-.02em}
+:root[data-palette="system"] .how,:root[data-palette="system"] .project{background:var(--surface);border-radius:8px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06)}
+:root[data-palette="system"] .how .node{animation:none}
+:root[data-palette="system"] .br::before,:root[data-palette="system"] .br::after{border-width:1px;width:20px;height:20px}
+:root[data-palette="system"] .project:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+:root[data-palette="system"] .btn,:root[data-palette="system"] button{transition:border-color .2s,background-color .2s,transform .2s}
+:root[data-palette="system"] .btn:hover,:root[data-palette="system"] button:hover{transform:translateY(-1px)}
+:root[data-palette="system"] .fx-spine{display:none}
+:root[data-palette="system"] .fx-progress .fx-head{display:none}
+
+/* restrained reveals */
+:root[data-palette="system"] .fx-title.fx-wait{opacity:0}
+:root[data-palette="system"] .fx-run.fx-title{animation:fx-scan-x .4s var(--ease) both}
+:root[data-palette="system"] .fx-title .fx-sweep{left:0;right:0;bottom:-6px;height:1px;background:var(--accent);transform-origin:left;animation:fx-underline .45s var(--ease) both}
+:root[data-palette="system"] .fx-card.fx-wait{opacity:0;background:var(--surface);border-style:solid}
+:root[data-palette="system"] .fx-card.fx-wait>*{opacity:1}
+:root[data-palette="system"] .fx-card .media{filter:none}
+:root[data-palette="system"] .fx-card.fx-run{animation:fx-quiet-up .5s var(--d) var(--ease) both}
+:root[data-palette="system"] .fx-card.fx-run>:not(.fx-deco){animation:none}
+:root[data-palette="system"] .fx-chip.fx-wait{opacity:0}
+:root[data-palette="system"] .fx-chip.fx-run{animation:fx-quiet-chip .45s calc(var(--g)*90ms) var(--ease) both}
+:root[data-palette="system"] .fx-skill:hover{outline-color:var(--line);background:var(--bg2)}
+:root[data-palette="system"] .fx-entry.fx-run>*{animation:fx-quiet-side .45s var(--d) var(--ease) both}
+:root[data-palette="system"] .fx-cert.fx-run,:root[data-palette="system"] .fx-contact.fx-run{animation:fx-quiet .4s var(--d) var(--ease) both}
+
+@keyframes fx-quiet{from{opacity:0}to{opacity:1}}
+@keyframes fx-quiet-up{from{opacity:0;transform:translateY(12px);border-color:var(--accent)}to{opacity:1;transform:none}}
+@keyframes fx-quiet-side{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes fx-quiet-chip{from{opacity:0;outline-color:var(--line)}60%{opacity:1;outline-color:var(--line)}to{opacity:1;outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){:root[data-palette="system"] .btn:hover,:root[data-palette="system"] button:hover{transform:none}}
+
+/* sun / moon on the System button */
+.swatches button.sys{position:relative}
+.swatches .sys svg{position:absolute;transition:opacity .3s ease,transform .3s ease}
+.swatches .sys .moon{opacity:0;transform:rotate(-70deg) scale(.6)}
+:root[data-palette="system"][data-mode="dark"] .sys .moon{opacity:1;transform:none}
+:root[data-palette="system"][data-mode="dark"] .sys .sun{opacity:0;transform:rotate(70deg) scale(.6)}
+
+/* ===== refinements: every rule below is scoped to System ===== */
+:root[data-palette="system"]{--card-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -8px rgba(15,23,42,.10);--card-lift:0 2px 4px rgba(15,23,42,.06),0 18px 40px -12px rgba(15,23,42,.18);--solid:#1E293B;--solid-on:#FFFFFF}
+:root[data-palette="system"][data-mode="dark"]{--card-shadow:inset 0 1px 0 rgba(240,246,252,.05),0 10px 28px -12px rgba(0,0,0,.55);--card-lift:inset 0 1px 0 rgba(240,246,252,.08),0 18px 40px -14px rgba(0,0,0,.7);--solid:#E6EDF3;--solid-on:#0D1117}
+:root[data-palette="system"] nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+:root[data-palette="system"] h2{letter-spacing:-.015em}
+:root[data-palette="system"] header .wrap>div>p.muted{letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+:root[data-palette="system"] .how,:root[data-palette="system"] .project{border-radius:10px;box-shadow:var(--card-shadow)}
+:root[data-palette="system"] .project{transition:border-color .25s,box-shadow .25s,transform .25s}
+:root[data-palette="system"] .project.fx-done:hover{transform:translateY(-2px);box-shadow:var(--card-lift);border-color:color-mix(in srgb,var(--muted) 45%,var(--line))}
+:root[data-palette="system"] .how .how-title{color:var(--ink)}
+:root[data-palette="system"] .how .node{border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}
+:root[data-palette="system"] .how li:not(:last-child)::before{width:1px;background:var(--line)}
+:root[data-palette="system"] .br::before,:root[data-palette="system"] .br::after{border-color:color-mix(in srgb,var(--muted) 55%,transparent)}
+:root[data-palette="system"] .btn,:root[data-palette="system"] button:not([data-set]){border-radius:8px}
+:root[data-palette="system"] .btn.primary,:root[data-palette="system"] button.primary,
+:root[data-palette="system"] .filters button[aria-pressed="true"],:root[data-palette="system"] .r-bar button[aria-pressed="true"]{background:var(--solid);border-color:var(--solid);color:var(--solid-on)}
+:root[data-palette="system"] .btn:hover,:root[data-palette="system"] button:not([data-set]):hover{box-shadow:var(--card-shadow);border-color:var(--muted)}
+:root[data-palette="system"] input,:root[data-palette="system"] textarea{border-radius:8px}
+:root[data-palette="system"] input:focus,:root[data-palette="system"] textarea:focus{border-color:var(--link);outline:3px solid color-mix(in srgb,var(--link) 22%,transparent);outline-offset:0}
+:root[data-palette="system"] .fx-progress .fx-fill{background:var(--link)}
+@media (prefers-reduced-motion:reduce){:root[data-palette="system"] .project.fx-done:hover{transform:none}}
